@@ -79,9 +79,7 @@ export default function Catalog() {
   return (
     <div className="container max-w-7xl mx-auto py-10 px-4 md:px-6 md:py-16 flex flex-col gap-10">
       <div className="space-y-4 max-w-2xl animate-in fade-in-up duration-500">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-          Catálogo de Produtos.
-        </h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">Catálogo</h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
           Navegue por todas as soluções disponíveis. Filtre por tipo, família ou necessidade e
           encontre os produtos adequados.
