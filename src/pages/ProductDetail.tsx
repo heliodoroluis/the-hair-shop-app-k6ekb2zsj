@@ -51,8 +51,8 @@ export default function ProductDetail() {
         <p className="text-muted-foreground">
           O produto que tentou aceder não existe ou foi removido.
         </p>
-        <Button onClick={() => navigate('/')} className="mt-4">
-          Voltar para o Início
+        <Button onClick={() => navigate('/catalog')} className="mt-4">
+          Voltar para o Catálogo
         </Button>
       </div>
     )
@@ -72,7 +72,7 @@ export default function ProductDetail() {
       <Button
         variant="ghost"
         className="mb-8 hover:bg-secondary/50 -ml-2 text-muted-foreground hover:text-foreground transition-colors"
-        onClick={() => navigate('/')}
+        onClick={() => navigate('/catalog')}
       >
         <ArrowLeft className="mr-2 h-4 w-4" /> Voltar ao Catálogo
       </Button>

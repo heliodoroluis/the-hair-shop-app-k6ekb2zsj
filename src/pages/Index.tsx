@@ -1,161 +1,105 @@
-import { useState, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ProductFilters } from '@/components/ProductFilters'
-import { ProductCard } from '@/components/ProductCard'
-import { getProducts } from '@/services/products'
-import { Product } from '@/lib/types'
-import { Skeleton } from '@/components/ui/skeleton'
+import usePillarStore from '@/stores/usePillarStore'
+import { Card, CardContent } from '@/components/ui/card'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import { Activity, Droplet, Sparkles, PlusCircle } from 'lucide-react'
+
+const PILLARS = [
+  {
+    name: 'Equilíbrio',
+    description: 'Encontre a harmonia perfeita para o seu dia a dia.',
+    icon: Activity,
+    bgColor: 'bg-emerald-100',
+    iconColor: 'text-emerald-600',
+  },
+  {
+    name: 'Essência',
+    description: 'Descubra a base fundamental para a sua rotina.',
+    icon: Droplet,
+    bgColor: 'bg-blue-100',
+    iconColor: 'text-blue-600',
+  },
+  {
+    name: 'Estilo',
+    description: 'Expresse a sua personalidade única e autêntica.',
+    icon: Sparkles,
+    bgColor: 'bg-purple-100',
+    iconColor: 'text-purple-600',
+  },
+  {
+    name: 'Extras',
+    description: 'Toques finais que fazem toda a diferença.',
+    icon: PlusCircle,
+    bgColor: 'bg-amber-100',
+    iconColor: 'text-amber-600',
+  },
+]
 
 export default function Index() {
   const navigate = useNavigate()
-  const [products, setProducts] = useState<Product[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { setSelectedPillar } = usePillarStore()
 
-  const [selectedType, setSelectedType] = useState<string>('all')
-  const [selectedFamilia, setSelectedFamilia] = useState<string>('all')
-  const [selectedTags, setSelectedTags] = useState<string[]>([])
-
-  const [sliderMax, setSliderMax] = useState<number>(500)
-  const [maxPrice, setMaxPrice] = useState<number>(500)
-
-  useEffect(() => {
-    getProducts().then((data) => {
-      setProducts(data)
-      if (data.length > 0) {
-        const highestPrice = Math.max(...data.map((p) => p.price), 10)
-        const ceilPrice = Math.ceil(highestPrice / 10) * 10
-        setSliderMax(ceilPrice)
-        setMaxPrice(ceilPrice)
-      }
-      setIsLoading(false)
-    })
-  }, [])
-
-  const availableTags = useMemo(() => {
-    const tags = new Set<string>()
-    products.forEach((p) => p.tags.forEach((t) => tags.add(t)))
-    return Array.from(tags).sort()
-  }, [products])
-
-  const availableTypes = useMemo(() => {
-    return Array.from(new Set(products.map((p) => p.type).filter(Boolean))).sort()
-  }, [products])
-
-  const availableFamilias = useMemo(() => {
-    return Array.from(
-      new Set(products.map((p) => p.familiaUX).filter((f): f is string => !!f)),
-    ).sort()
-  }, [products])
-
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      const matchType = selectedType === 'all' || product.type === selectedType
-      const matchFamilia = selectedFamilia === 'all' || product.familiaUX === selectedFamilia
-      const matchPrice = product.price <= maxPrice
-      const matchTags =
-        selectedTags.length === 0 || selectedTags.every((tag) => product.tags.includes(tag))
-
-      return matchType && matchFamilia && matchPrice && matchTags
-    })
-  }, [products, selectedType, selectedFamilia, selectedTags, maxPrice])
-
-  const hasActiveFilters =
-    selectedType !== 'all' ||
-    selectedFamilia !== 'all' ||
-    selectedTags.length > 0 ||
-    maxPrice < sliderMax
-
-  const clearFilters = () => {
-    setSelectedType('all')
-    setSelectedFamilia('all')
-    setSelectedTags([])
-    setMaxPrice(sliderMax)
-  }
-
-  const handleViewDetails = (product: Product) => {
-    navigate(`/product/${encodeURIComponent(product.id)}`)
+  const handleSelectPillar = (pillarName: string) => {
+    setSelectedPillar(pillarName)
+    navigate('/quiz')
   }
 
   return (
-    <div className="container max-w-7xl mx-auto py-10 px-4 md:px-6 md:py-16 flex flex-col gap-10">
-      <div className="space-y-4 max-w-2xl animate-in fade-in-up duration-500">
+    <div className="container max-w-7xl mx-auto py-12 px-4 md:px-6 md:py-24 flex flex-col items-center justify-center min-h-[75vh] gap-12 animate-in fade-in duration-500">
+      <div className="text-center space-y-4 max-w-2xl">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-          Catálogo de Produtos.
+          Escolha o seu Pilar.
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
-          Navegue por todas as soluções disponíveis. Filtre por tipo, família ou necessidade e
-          encontre os produtos adequados.
+          Selecione uma das categorias abaixo para iniciar a sua jornada personalizada e descobrir
+          as melhores recomendações.
         </p>
       </div>
 
-      <div className="bg-card border border-border/50 rounded-2xl p-6 shadow-sm animate-in fade-in-up duration-500 delay-100">
-        <ProductFilters
-          selectedType={selectedType}
-          setSelectedType={setSelectedType}
-          selectedFamilia={selectedFamilia}
-          setSelectedFamilia={setSelectedFamilia}
-          selectedTags={selectedTags}
-          setSelectedTags={setSelectedTags}
-          maxPrice={maxPrice}
-          setMaxPrice={setMaxPrice}
-          sliderMax={sliderMax}
-          availableTypes={availableTypes}
-          availableFamilias={availableFamilias}
-          availableTags={availableTags}
-          onClear={clearFilters}
-          hasActiveFilters={hasActiveFilters}
-        />
-      </div>
-
-      <div className="space-y-6">
-        <div className="flex items-center justify-between border-b border-border/40 pb-3">
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-            {isLoading
-              ? 'A carregar catálogo...'
-              : `Encontrados ${filteredProducts.length} ${filteredProducts.length === 1 ? 'produto' : 'produtos'}`}
-          </h2>
-        </div>
-
-        {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="flex flex-col gap-4">
-                <Skeleton className="aspect-[4/5] w-full rounded-xl" />
-                <Skeleton className="h-5 w-3/4" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-10 w-full mt-2" />
-              </div>
-            ))}
-          </div>
-        ) : filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-in fade-in duration-500">
-            {filteredProducts.map((product, index) => (
-              <div
-                key={product.id}
-                className="animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both"
-                style={{ animationDelay: `${Math.min(index * 30, 500)}ms` }}
-              >
-                <ProductCard product={product} onViewDetails={handleViewDetails} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="py-24 flex flex-col items-center justify-center text-center space-y-4 animate-in fade-in">
-            <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-2">
-              <span className="text-xl opacity-50">🔍</span>
-            </div>
-            <h3 className="text-xl font-semibold">Nenhum produto corresponde aos filtros</h3>
-            <p className="text-muted-foreground max-w-md">
-              Tente remover algumas tags ou expandir a faixa de preço para ver mais resultados.
-            </p>
-            <button
-              onClick={clearFilters}
-              className="mt-2 text-sm font-medium underline underline-offset-4 hover:text-foreground transition-colors"
-            >
-              Limpar todos os filtros
-            </button>
-          </div>
-        )}
+      <div className="w-full max-w-5xl relative px-4 md:px-12">
+        <Carousel
+          opts={{
+            align: 'start',
+            loop: false,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-4">
+            {PILLARS.map((pillar) => {
+              const Icon = pillar.icon
+              return (
+                <CarouselItem key={pillar.name} className="pl-4 md:basis-1/2 lg:basis-1/4">
+                  <Card
+                    className="group cursor-pointer overflow-hidden border-border/50 hover:border-primary/50 hover:shadow-lg transition-all duration-300 h-full flex flex-col"
+                    onClick={() => handleSelectPillar(pillar.name)}
+                  >
+                    <div
+                      className={`aspect-square ${pillar.bgColor} w-full flex items-center justify-center transition-transform duration-500 group-hover:scale-105 p-6`}
+                    >
+                      <div className="w-24 h-24 rounded-full bg-background/60 flex items-center justify-center backdrop-blur-sm shadow-sm">
+                        <Icon className={`w-12 h-12 ${pillar.iconColor}`} />
+                      </div>
+                    </div>
+                    <CardContent className="p-6 text-center flex flex-col gap-2 flex-1 bg-card">
+                      <h3 className="font-semibold text-xl tracking-tight">{pillar.name}</h3>
+                      <p className="text-sm text-muted-foreground leading-snug">
+                        {pillar.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </CarouselItem>
+              )
+            })}
+          </CarouselContent>
+          <CarouselPrevious className="hidden md:flex -left-2 md:-left-6 lg:-left-12" />
+          <CarouselNext className="hidden md:flex -right-2 md:-right-6 lg:-right-12" />
+        </Carousel>
       </div>
     </div>
   )

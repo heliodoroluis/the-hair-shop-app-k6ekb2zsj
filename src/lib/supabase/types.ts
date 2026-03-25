@@ -232,6 +232,7 @@ export type Database = {
           Dor_UX: string | null
           Familia_UX: string | null
           'Image Src': string | null
+          pilar: string | null
           'Proposta de Valor': string | null
           Solucao_UX: string | null
           Status: string | null
@@ -252,6 +253,7 @@ export type Database = {
           Dor_UX?: string | null
           Familia_UX?: string | null
           'Image Src'?: string | null
+          pilar?: string | null
           'Proposta de Valor'?: string | null
           Solucao_UX?: string | null
           Status?: string | null
@@ -272,6 +274,7 @@ export type Database = {
           Dor_UX?: string | null
           Familia_UX?: string | null
           'Image Src'?: string | null
+          pilar?: string | null
           'Proposta de Valor'?: string | null
           Solucao_UX?: string | null
           Status?: string | null
@@ -601,6 +604,7 @@ export const Constants = {
 //   Solucao_UX: text (nullable)
 //   Proposta de Valor: text (nullable)
 //   created_at: timestamp without time zone (nullable, default: now())
+//   pilar: text (nullable)
 // Table: temas_semanais
 //   id: bigint (not null)
 //   created_at: timestamp with time zone (not null, default: now())
@@ -785,6 +789,7 @@ export const Constants = {
 // Table: products
 //   CREATE INDEX idx_dor_ux ON public.products USING btree ("Dor_UX")
 //   CREATE INDEX idx_familia_ux ON public.products USING btree ("Familia_UX")
+//   CREATE INDEX idx_pilar ON public.products USING btree (pilar)
 //   CREATE INDEX idx_status ON public.products USING btree ("Status")
 //   CREATE INDEX idx_tags ON public.products USING btree ("Tags")
 //   CREATE INDEX idx_type ON public.products USING btree ("Type")

@@ -1,13 +1,24 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, Link } from 'react-router-dom'
 
 export default function Layout() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
-        <div className="container max-w-7xl flex h-16 items-center px-4 md:px-6">
-          <span className="text-lg font-semibold tracking-tight uppercase">
+        <div className="container max-w-7xl flex h-16 items-center justify-between px-4 md:px-6">
+          <Link
+            to="/"
+            className="text-lg font-semibold tracking-tight uppercase hover:opacity-80 transition-opacity"
+          >
             Curling <span className="text-muted-foreground font-normal">| Essenciais</span>
-          </span>
+          </Link>
+          <nav>
+            <Link
+              to="/catalog"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Catálogo
+            </Link>
+          </nav>
         </div>
       </header>
 
