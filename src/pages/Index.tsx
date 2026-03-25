@@ -43,9 +43,10 @@ const PILLARS = [
 
 export default function Index() {
   const navigate = useNavigate()
-  const { setSelectedPillar } = usePillarStore()
+  const { setSelectedPillar, resetQuiz } = usePillarStore()
 
   const handleSelectPillar = (pillarName: string) => {
+    resetQuiz()
     setSelectedPillar(pillarName)
     navigate('/quiz')
   }
