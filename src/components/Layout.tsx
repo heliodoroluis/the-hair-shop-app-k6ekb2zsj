@@ -9,7 +9,9 @@ export default function Layout() {
             to="/"
             className="text-lg font-semibold tracking-tight uppercase hover:opacity-80 transition-opacity"
           >
-            Curling <span className="text-muted-foreground font-normal">| Essenciais</span>
+            <span className="text-muted-foreground font-normal">
+              <font color="#121212">THE HAIR SHOP</font>
+            </span>
           </Link>
           <nav>
             <Link
