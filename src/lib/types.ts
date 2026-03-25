@@ -11,6 +11,7 @@ export interface Product {
   tags: string[]
   inventoryCount: number
   imageUrl: string
+  pilar?: string
   familiaUX?: string
   dorUX?: string
   solucaoUX?: string

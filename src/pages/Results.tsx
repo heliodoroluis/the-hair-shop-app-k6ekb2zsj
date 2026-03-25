@@ -24,7 +24,7 @@ export default function Results() {
       const data = await getProducts()
       const filtered = data.filter(
         (p) =>
-          p.familiaUX?.trim().toLowerCase() === selectedPillar?.trim().toLowerCase() &&
+          p.pilar?.trim().toLowerCase() === selectedPillar?.trim().toLowerCase() &&
           p.dorUX?.trim() === answers.dor &&
           p.solucaoUX?.trim() === answers.solucao &&
           p.inventoryCount > 0,

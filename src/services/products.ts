@@ -25,6 +25,7 @@ function mapProduct(row: ProductRow): Product {
     tags: tagsList,
     inventoryCount: row['Variant Inventory Qty'] ? Number(row['Variant Inventory Qty']) : 0,
     imageUrl: row['Image Src'] || 'https://img.usecurling.com/p/400/500?q=shampoo&color=white',
+    pilar: row.pilar || undefined,
     familiaUX: row.Familia_UX || undefined,
     dorUX: row.Dor_UX || undefined,
     solucaoUX: row.Solucao_UX || undefined,

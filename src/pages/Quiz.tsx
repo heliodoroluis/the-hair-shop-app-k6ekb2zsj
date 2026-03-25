@@ -67,7 +67,7 @@ export default function Quiz() {
 
   const questions = useMemo(() => {
     const pilarProducts = allProducts.filter(
-      (p) => p.familiaUX?.trim().toLowerCase() === selectedPillar?.trim().toLowerCase(),
+      (p) => p.pilar?.trim().toLowerCase() === selectedPillar?.trim().toLowerCase(),
     )
 
     // Q1: Dor
