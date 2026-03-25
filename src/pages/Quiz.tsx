@@ -135,17 +135,6 @@ export default function Quiz() {
             ? solucaoOptions
             : [{ id: 'N/A', label: 'Sem opções disponíveis', hasStock: false }],
       },
-      {
-        id: 'preco',
-        title: 'Nível de investimento',
-        subtitle: 'Qual é a gama de valores que prefere?',
-        options: [
-          { id: 'basica', label: 'Básica', hasStock: true },
-          { id: 'intermedia', label: 'Intermédia', hasStock: true },
-          { id: 'premium', label: 'Premium', hasStock: true },
-          { id: 'todas', label: 'Todas as opções', hasStock: true },
-        ],
-      },
     ]
   }, [allProducts, selectedPillar, answers.dor])
 
@@ -171,7 +160,7 @@ export default function Quiz() {
               <div className="h-5 w-1/2 max-w-[200px] bg-secondary/50 rounded mx-auto animate-pulse" />
             </div>
             <div className="grid gap-3 mt-2">
-              {[1, 2, 3, 4].map((i) => (
+              {[1, 2, 3].map((i) => (
                 <div
                   key={i}
                   className="h-[76px] w-full bg-secondary/50 rounded-2xl animate-pulse"
@@ -192,7 +181,7 @@ export default function Quiz() {
     if (selectedOptionId) return
     setSelectedOptionId(optionId)
 
-    const stepKey = currentQuestion.id as 'dor' | 'solucao' | 'preco'
+    const stepKey = currentQuestion.id as 'dor' | 'solucao'
     setAnswer(stepKey, optionId)
 
     setTimeout(() => {
@@ -316,7 +305,7 @@ export default function Quiz() {
                         </span>
                         {!opt.hasStock && (
                           <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
-                            Indisponível
+                            Indisponível de momento
                           </span>
                         )}
                       </div>

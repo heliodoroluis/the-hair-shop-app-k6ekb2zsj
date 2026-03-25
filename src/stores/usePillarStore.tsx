@@ -5,7 +5,6 @@ type Pillar = string | null
 interface QuizAnswers {
   dor: string | null
   solucao: string | null
-  preco: string | null
 }
 
 interface PillarStore {
@@ -16,7 +15,7 @@ interface PillarStore {
   resetQuiz: () => void
 }
 
-const defaultAnswers: QuizAnswers = { dor: null, solucao: null, preco: null }
+const defaultAnswers: QuizAnswers = { dor: null, solucao: null }
 
 export const PillarContext = createContext<PillarStore | undefined>(undefined)
 
