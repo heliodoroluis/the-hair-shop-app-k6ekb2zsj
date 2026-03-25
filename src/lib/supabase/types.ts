@@ -679,6 +679,9 @@ export const Constants = {
 //   Policy "authenticated_all_posts" (ALL, PERMISSIVE) roles={authenticated}
 //     USING: true
 //     WITH CHECK: true
+// Table: products
+//   Policy "Allow public read on products" (SELECT, PERMISSIVE) roles={public}
+//     USING: true
 // Table: temas_semanais
 //   Policy "Allow anon read public articles" (SELECT, PERMISSIVE) roles={anon}
 //     USING: (artigo_status = 'Publicado'::text)

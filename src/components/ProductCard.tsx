@@ -57,7 +57,7 @@ export function ProductCard({ product, onViewDetails }: ProductCardProps) {
               {isOutOfStock ? (
                 <span>Esgotado</span>
               ) : (
-                <span>{product.inventoryCount} em estoque</span>
+                <span>{product.inventoryCount} em stock</span>
               )}
             </div>
             {product.familiaUX && (

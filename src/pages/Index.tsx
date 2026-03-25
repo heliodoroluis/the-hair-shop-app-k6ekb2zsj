@@ -111,7 +111,7 @@ export default function Index() {
         <div className="flex items-center justify-between border-b border-border/40 pb-3">
           <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
             {isLoading
-              ? 'Carregando catálogo...'
+              ? 'A carregar catálogo...'
               : `Encontrados ${filteredProducts.length} ${filteredProducts.length === 1 ? 'produto' : 'produtos'}`}
           </h2>
         </div>

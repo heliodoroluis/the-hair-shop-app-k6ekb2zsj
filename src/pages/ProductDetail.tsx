@@ -49,7 +49,7 @@ export default function ProductDetail() {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
         <h2 className="text-2xl font-bold">Produto não encontrado</h2>
         <p className="text-muted-foreground">
-          O produto que você tentou acessar não existe ou foi removido.
+          O produto que tentou aceder não existe ou foi removido.
         </p>
         <Button onClick={() => navigate('/')} className="mt-4">
           Voltar para o Início
@@ -62,8 +62,8 @@ export default function ProductDetail() {
 
   const handleAddToCart = () => {
     toast({
-      title: 'Adicionado ao Carrinho',
-      description: `${product.name} foi adicionado à sua sacola.`,
+      title: 'Adicionado ao Cesto',
+      description: `${product.name} foi adicionado ao seu cesto.`,
     })
   }
 
@@ -130,7 +130,7 @@ export default function ProductDetail() {
                     variant="default"
                     className="bg-green-500/10 text-green-700 hover:bg-green-500/20 border-green-500/20 ml-2"
                   >
-                    Economia de {Math.round((1 - product.price / product.compareAtPrice) * 100)}%
+                    Poupança de {Math.round((1 - product.price / product.compareAtPrice) * 100)}%
                   </Badge>
                 </>
               )}
@@ -141,7 +141,6 @@ export default function ProductDetail() {
             <h3 className="font-semibold text-lg flex items-center gap-2 border-b border-border/40 pb-2">
               <Info className="w-5 h-5" /> Detalhes do Produto
             </h3>
-            {/* HTML Content renderer with basic prose styles via arbitrary classes */}
             <div
               className="text-foreground/80 leading-relaxed text-base space-y-4 [&>p]:mb-4 [&>ul]:list-disc [&>ul]:ml-5 [&>ol]:list-decimal [&>ol]:ml-5 [&_li]:mb-1 [&>h3]:text-lg [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-2 [&>strong]:font-semibold"
               dangerouslySetInnerHTML={{ __html: product.fullDescription || product.description }}
@@ -215,7 +214,7 @@ export default function ProductDetail() {
                   </span>
                 ) : (
                   <span>
-                    Quantidade em inventário:{' '}
+                    Quantidade em stock:{' '}
                     <strong className="text-foreground">{product.inventoryCount}</strong> unidades
                   </span>
                 )}
@@ -231,7 +230,7 @@ export default function ProductDetail() {
               onClick={handleAddToCart}
             >
               <ShoppingBag className="mr-2 h-5 w-5" />
-              {isOutOfStock ? 'Indisponível' : 'Adicionar ao Carrinho'}
+              {isOutOfStock ? 'Indisponível' : 'Adicionar ao Cesto'}
             </Button>
           </div>
         </div>
