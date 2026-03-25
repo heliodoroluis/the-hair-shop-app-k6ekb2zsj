@@ -29,22 +29,7 @@ export default function Layout() {
       </main>
 
       <footer className="border-t border-border/40 py-8 mt-auto">
-        <div className="container max-w-7xl px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Curling. Todos os direitos reservados.
-          </p>
-          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">
-              Instagram
-            </a>
-            <a href="#" className="hover:text-foreground transition-colors">
-              Pinterest
-            </a>
-            <a href="#" className="hover:text-foreground transition-colors">
-              Termos
-            </a>
-          </div>
-        </div>
+        <div className="container max-w-7xl px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-4"></div>
       </footer>
     </div>
   )
