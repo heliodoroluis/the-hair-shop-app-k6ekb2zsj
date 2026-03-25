@@ -1,0 +1,9 @@
+{
+  "_versions": {
+    "send-email": 8,
+    "welcome-email": 7,
+    "send-mass-email": 7,
+    "gerar-serie-ia": 14,
+    "gerar-imagem-ia": 3
+  }
+}

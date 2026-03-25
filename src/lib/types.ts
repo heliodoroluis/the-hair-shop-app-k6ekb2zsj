@@ -1,25 +1,18 @@
-export type HairType = 'Liso' | 'Ondulado' | 'Cacheado' | 'Crespo' | 'Quimicamente Tratado'
-export type ProductTag =
-  | 'Hidratação'
-  | 'Nutrição'
-  | 'Reconstrução'
-  | 'Vegano'
-  | 'Sem Sulfatos'
-  | 'Brilho'
-  | 'Anti-frizz'
-
 export interface Product {
   id: string
   name: string
-  type: HairType
+  type: string
   price: number
   compareAtPrice?: number
   sku?: string
   description: string
   fullDescription?: string
   instructions?: string
-  ingredients?: string
-  tags: ProductTag[]
+  tags: string[]
   inventoryCount: number
   imageUrl: string
+  familiaUX?: string
+  dorUX?: string
+  solucaoUX?: string
+  propostaValor?: string
 }

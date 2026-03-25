@@ -8,36 +8,43 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
-import { HairType, ProductTag } from '@/lib/types'
 import { formatPrice } from '@/lib/utils'
 import { X } from 'lucide-react'
 
 interface ProductFiltersProps {
   selectedType: string
   setSelectedType: (type: string) => void
-  selectedTags: ProductTag[]
-  setSelectedTags: (tags: ProductTag[]) => void
+  selectedFamilia: string
+  setSelectedFamilia: (familia: string) => void
+  selectedTags: string[]
+  setSelectedTags: (tags: string[]) => void
   maxPrice: number
   setMaxPrice: (price: number) => void
-  availableTags: ProductTag[]
+  sliderMax: number
+  availableTypes: string[]
+  availableFamilias: string[]
+  availableTags: string[]
   onClear: () => void
   hasActiveFilters: boolean
 }
 
-const hairTypes: HairType[] = ['Liso', 'Ondulado', 'Cacheado', 'Crespo', 'Quimicamente Tratado']
-
 export function ProductFilters({
   selectedType,
   setSelectedType,
+  selectedFamilia,
+  setSelectedFamilia,
   selectedTags,
   setSelectedTags,
   maxPrice,
   setMaxPrice,
+  sliderMax,
+  availableTypes,
+  availableFamilias,
   availableTags,
   onClear,
   hasActiveFilters,
 }: ProductFiltersProps) {
-  const toggleTag = (tag: ProductTag) => {
+  const toggleTag = (tag: string) => {
     if (selectedTags.includes(tag)) {
       setSelectedTags(selectedTags.filter((t) => t !== tag))
     } else {
@@ -46,11 +53,11 @@ export function ProductFilters({
   }
 
   return (
-    <div className="space-y-8 animate-fade-in-up">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-        <div className="space-y-4 flex-1 w-full max-w-sm">
-          <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-            Tipo de Cabelo
+    <div className="space-y-6 animate-fade-in-up">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="space-y-3">
+          <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            Tipo de Produto
           </label>
           <Select value={selectedType} onValueChange={setSelectedType}>
             <SelectTrigger className="w-full h-11 bg-transparent">
@@ -58,7 +65,7 @@ export function ProductFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
-              {hairTypes.map((type) => (
+              {availableTypes.map((type) => (
                 <SelectItem key={type} value={type}>
                   {type}
                 </SelectItem>
@@ -67,18 +74,36 @@ export function ProductFilters({
           </Select>
         </div>
 
-        <div className="space-y-4 flex-1 w-full max-w-sm">
-          <div className="flex justify-between items-center">
-            <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-              Faixa de Preço
+        <div className="space-y-3">
+          <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            Família UX
+          </label>
+          <Select value={selectedFamilia} onValueChange={setSelectedFamilia}>
+            <SelectTrigger className="w-full h-11 bg-transparent">
+              <SelectValue placeholder="Todas as famílias" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todas as famílias</SelectItem>
+              {availableFamilias.map((familia) => (
+                <SelectItem key={familia} value={familia}>
+                  {familia}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-3">
+          <div className="flex justify-between items-center h-5">
+            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              Preço Máximo
             </label>
             <span className="text-sm font-medium">{formatPrice(maxPrice)}</span>
           </div>
-          <div className="pt-2">
+          <div className="pt-3">
             <Slider
-              defaultValue={[350]}
-              max={350}
-              min={30}
+              max={sliderMax}
+              min={0}
               step={5}
               value={[maxPrice]}
               onValueChange={(val) => setMaxPrice(val[0])}
@@ -88,40 +113,42 @@ export function ProductFilters({
         </div>
       </div>
 
-      <div className="space-y-4">
-        <div className="flex justify-between items-center">
-          <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-            Necessidades
-          </label>
-          {hasActiveFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClear}
-              className="h-8 px-2 text-xs text-muted-foreground hover:text-foreground transition-colors animate-in fade-in"
-            >
-              <X className="w-3 h-3 mr-1" />
-              Limpar Filtros
-            </Button>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {availableTags.map((tag) => {
-            const isSelected = selectedTags.includes(tag)
-            return (
-              <Badge
-                key={tag}
-                variant={isSelected ? 'default' : 'outline'}
-                className="cursor-pointer px-4 py-1.5 text-sm font-normal transition-all hover:bg-secondary hover:text-secondary-foreground data-[selected=true]:hover:bg-primary/90"
-                data-selected={isSelected}
-                onClick={() => toggleTag(tag)}
+      {availableTags.length > 0 && (
+        <div className="space-y-3 pt-2">
+          <div className="flex justify-between items-center">
+            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              Tags & Necessidades
+            </label>
+            {hasActiveFilters && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClear}
+                className="h-8 px-2 text-xs text-muted-foreground hover:text-foreground transition-colors animate-in fade-in"
               >
-                {tag}
-              </Badge>
-            )
-          })}
+                <X className="w-3 h-3 mr-1" />
+                Limpar Filtros
+              </Button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2 max-h-[120px] overflow-y-auto pr-2 custom-scrollbar">
+            {availableTags.map((tag) => {
+              const isSelected = selectedTags.includes(tag)
+              return (
+                <Badge
+                  key={tag}
+                  variant={isSelected ? 'default' : 'outline'}
+                  className="cursor-pointer px-3 py-1 text-xs font-normal transition-all hover:bg-secondary hover:text-secondary-foreground data-[selected=true]:hover:bg-primary/90"
+                  data-selected={isSelected}
+                  onClick={() => toggleTag(tag)}
+                >
+                  {tag}
+                </Badge>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
