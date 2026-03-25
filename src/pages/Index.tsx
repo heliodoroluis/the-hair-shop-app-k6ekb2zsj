@@ -1,19 +1,17 @@
 import { useState, useMemo, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ProductFilters } from '@/components/ProductFilters'
 import { ProductCard } from '@/components/ProductCard'
-import { ProductDetailsModal } from '@/components/ProductDetailsModal'
 import { mockProducts } from '@/lib/mock-data'
 import { Product, ProductTag } from '@/lib/types'
 import { Skeleton } from '@/components/ui/skeleton'
 
 export default function Index() {
+  const navigate = useNavigate()
   const [isLoading, setIsLoading] = useState(true)
   const [selectedType, setSelectedType] = useState<string>('all')
   const [selectedTags, setSelectedTags] = useState<ProductTag[]>([])
   const [maxPrice, setMaxPrice] = useState<number>(350)
-
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
   // Extract unique tags for the filter
   const availableTags = useMemo(() => {
@@ -24,7 +22,7 @@ export default function Index() {
 
   // Simulate network load
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1000)
+    const timer = setTimeout(() => setIsLoading(false), 800)
     return () => clearTimeout(timer)
   }, [])
 
@@ -48,13 +46,12 @@ export default function Index() {
   }
 
   const handleViewDetails = (product: Product) => {
-    setSelectedProduct(product)
-    setIsModalOpen(true)
+    navigate(`/product/${product.id}`)
   }
 
   return (
     <div className="container max-w-7xl mx-auto py-10 px-4 md:px-6 md:py-16 flex flex-col gap-12">
-      <div className="space-y-4 max-w-2xl">
+      <div className="space-y-4 max-w-2xl animate-in fade-in-up duration-500">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
           O essencial para seus fios.
         </h1>
@@ -64,7 +61,7 @@ export default function Index() {
         </p>
       </div>
 
-      <div className="bg-card border border-border/50 rounded-xl p-6 md:p-8 shadow-sm">
+      <div className="bg-card border border-border/50 rounded-xl p-6 md:p-8 shadow-sm animate-in fade-in-up duration-500 delay-100">
         <ProductFilters
           selectedType={selectedType}
           setSelectedType={setSelectedType}
@@ -103,7 +100,7 @@ export default function Index() {
             {filteredProducts.map((product, index) => (
               <div
                 key={product.id}
-                className="animate-fade-in-up"
+                className="animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 <ProductCard product={product} onViewDetails={handleViewDetails} />
@@ -129,12 +126,6 @@ export default function Index() {
           </div>
         )}
       </div>
-
-      <ProductDetailsModal
-        product={selectedProduct}
-        open={isModalOpen}
-        onOpenChange={setIsModalOpen}
-      />
     </div>
   )
 }

@@ -13,6 +13,8 @@ export interface Product {
   name: string
   type: HairType
   price: number
+  compareAtPrice?: number
+  sku?: string
   description: string
   fullDescription?: string
   instructions?: string
