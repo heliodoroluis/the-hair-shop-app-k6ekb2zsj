@@ -1,13 +1,38 @@
-/* Layout Component - A component that wraps the main content of the app
-   - Use this file to add a header, footer, or other elements that should be present on every page
-   - This component is used in the App.tsx file to wrap the main content of the app */
-
 import { Outlet } from 'react-router-dom'
 
 export default function Layout() {
   return (
-    <main className="flex flex-col min-h-screen">
-      <Outlet />
-    </main>
+    <div className="flex flex-col min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
+      <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
+        <div className="container max-w-7xl flex h-16 items-center px-4 md:px-6">
+          <span className="text-lg font-semibold tracking-tight uppercase">
+            Curling <span className="text-muted-foreground font-normal">| Essenciais</span>
+          </span>
+        </div>
+      </header>
+
+      <main className="flex-1 flex flex-col">
+        <Outlet />
+      </main>
+
+      <footer className="border-t border-border/40 py-8 mt-auto">
+        <div className="container max-w-7xl px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Curling. Todos os direitos reservados.
+          </p>
+          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+            <a href="#" className="hover:text-foreground transition-colors">
+              Instagram
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Pinterest
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Termos
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   )
 }
